@@ -1,2 +1,4 @@
 User-agent: *
 Disallow:
+
+Sitemap: https://distribuidores.codexresearchlab.com/sitemap.xml
