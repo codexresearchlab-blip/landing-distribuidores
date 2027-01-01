@@ -5,8 +5,14 @@
    Cada pregunta trae una salida («Aún no lo sé», «Prefiero ver precios
    primero»); esas respuestas puntúan menos, pero dejan terminar.
 
-   La nota (A/B/C) NO se calcula aquí: la pone el servidor (distribuidores-lib.php)
-   con las mismas respuestas. Si se cambia una opción, cambiarla en los dos lados.
+   La nota (A/B/C) que se guarda la pone el servidor (distribuidores-lib.php) con
+   las mismas respuestas. Si se cambia una opción, cambiarla en los dos lados.
+
+   A Meta sólo se le avisa como «Lead» la solicitud con nota A o B (2027-01-01):
+   la campaña optimiza a ese evento y así busca a quien puede comprar, no a quien
+   sólo mira. Para decidirlo, notaLocal() repite la regla de dist_nota(); si la
+   regla cambia en el servidor, cambiarla aquí. Toda solicitud, con la nota que
+   sea, sale además como «SolicitudDistribuidor» (evento propio, no optimiza).
 
    Al embudo propio sale por cuál pregunta va la visita (REATrack.step('dist')),
    nunca lo que contestó ni lo que escribió.
@@ -158,10 +164,24 @@
     root.querySelector('.dq-q').focus({ preventScroll: true });
   }
 
+  // La misma cuenta que dist_nota() en distribuidores-lib.php: ya vende, primer
+  // pedido de $1.000 o más, empieza en 3 meses o menos. Tres = A, dos = B.
+  function notaLocal(a) {
+    if (a.pais === 'otro') return 'C';
+    const n = (['si', 'relacionados'].indexOf(a.vende) !== -1 ? 1 : 0)
+      + (['1k_3k', '3k_10k', 'gt10k'].indexOf(a.pedido) !== -1 ? 1 : 0)
+      + (['mes', 'trimestre'].indexOf(a.cuando) !== -1 ? 1 : 0);
+    return n === 3 ? 'A' : (n === 2 ? 'B' : 'C');
+  }
+
   function listo(email) {
     paso('enviado');
     try { sessionStorage.removeItem(KEY); } catch (e) { /* idem */ }
-    if (typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_name: 'distribuidor' });
+    if (typeof window.fbq === 'function') {
+      const nota = notaLocal(st.a);
+      window.fbq('trackCustom', 'SolicitudDistribuidor', { nota: nota });
+      if (nota !== 'C') window.fbq('track', 'Lead', { content_name: 'distribuidor' });
+    }
     root.innerHTML = `<div class="dq-done">
         <h2 class="dq-q" tabindex="-1">Solicitud recibida</h2>
         <p>Te escribimos a <b>${esc(email)}</b> en un máximo de 48 horas hábiles. Revisa también la carpeta de correo no deseado.</p>

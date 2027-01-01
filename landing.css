@@ -84,6 +84,8 @@ body.form-fuera .dist-top-cta { display: inline-flex; }
 .dist-hero .container { position: relative; z-index: 1; }
 .dist-hero h1 { max-width: 17ch; margin: 0 auto; font-size: clamp(2.3rem, 5.4vw, 4rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.02; color: var(--dist-ink); text-wrap: balance; }
 .dist-lead { max-width: 46ch; margin: 1.4rem auto 0; font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.45; color: var(--dist-ink); }
+/* La condición de entrada, antes del formulario: quien no llega al mínimo lo sabe sin contestar nada. */
+.dist-min { margin: .9rem auto 0; font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.45; font-weight: 600; color: var(--dist-ink); }
 .dist-frame { max-width: 640px; margin: 2.6rem auto 0; padding: 12px; border-radius: 22px; background: rgba(255,255,255,.5); box-shadow: 0 0 0 1px rgba(255,255,255,.7), 0 30px 70px rgba(24,29,26,.16); text-align: left; }
 .dist-micro { margin: 1.4rem auto 0; padding-bottom: 3.5rem; font-size: .92rem; color: var(--dist-gris); }
 #distForm { scroll-margin-top: 92px; }
