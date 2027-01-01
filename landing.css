@@ -116,8 +116,14 @@ body.form-fuera .dist-top-cta { display: inline-flex; }
 .dist-table thead th { font-size: .78rem; font-weight: 600; color: var(--dist-gris); background: #f5f7f6; border-bottom: 0; }
 .dist-table tbody th { white-space: nowrap; }
 .dist-table td:last-child { font-weight: 700; font-size: 1.15rem; color: var(--dist-accent); }
-.dist-coa-img { display: block; width: min(100%, 360px); padding: 0; overflow: hidden; }
-.dist-coa-img img { display: block; width: 100%; height: auto; }
+/* Certificado de ejemplo: los datos del informe y un botón que lo abre en la tienda. La imagen del informe ya no va en la landing (2027-01-01). */
+.dist-coa { margin: 1rem 0 0; }
+.dist-coa div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid #edf0ee; }
+.dist-coa dt { font-size: .92rem; color: var(--dist-gris); }
+.dist-coa dd { margin: 0; text-align: right; font-weight: 600; color: var(--dist-ink); font-variant-numeric: tabular-nums; }
+.dist-coa dd.is-num { font-size: 1.15rem; font-weight: 700; color: var(--dist-accent); }
+.dist-coa-btn { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; margin-top: 1.4rem; padding: .8rem 1.4rem; border: 1.5px solid var(--dist-ink); border-radius: 999px; font-weight: 600; font-size: .95rem; color: var(--dist-ink); transition: background .2s ease, color .2s ease; }
+.dist-coa-btn:hover { background: var(--dist-ink); color: #fff; }
 /* El video llena el panel entero, igual que la foto (pedido del dueño). */
 .dist-panel.is-video { position: relative; padding: 0; overflow: hidden; background: #8d8f92; }
 .dist-shots { position: absolute; inset: 0; }
@@ -238,7 +244,6 @@ body.form-fuera .dist-top-cta { display: inline-flex; }
   .dist-panel.is-video { aspect-ratio: 4 / 5; }
   .dist-ui { padding: 1.1rem; }
   .dist-table th, .dist-table td { padding: .7rem .5rem; font-size: .92rem; }
-  .dist-coa-img { width: min(100%, 240px); padding: 0; }
   .dist-stats ul { grid-template-columns: 1fr; }
   .dist-faq-grid { grid-template-columns: 1fr; gap: 1.2rem; }
   .dist-seals { justify-content: center; margin-top: 2.5rem; }
