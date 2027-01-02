@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://distribuidores.codexresearchlab.com/sitemap.xml
+Sitemap: https://costarica.codexresearchlab.com/sitemap.xml
